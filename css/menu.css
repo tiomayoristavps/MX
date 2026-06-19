@@ -1,0 +1,177 @@
+/* ==========================
+   NAVBAR
+========================== */
+
+header{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:#000;
+    border-bottom:1px solid #222;
+}
+
+.navbar{
+    max-width:1400px;
+    margin:auto;
+    padding:15px 25px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+}
+
+.logo img{
+    height:70px;
+    width:auto;
+    display:block;
+}
+
+.nav-links{
+    display:flex;
+    gap:30px;
+}
+
+.nav-links a,
+.nav-links a:visited{
+    color:#ffffff !important;
+    text-decoration:none;
+    font-weight:500;
+    transition:.3s;
+}
+
+.nav-links a:hover,
+.nav-links a:focus,
+.nav-links a:active{
+    color:#ff8c00 !important;
+}
+
+.nav-icons{
+    display:flex;
+    gap:20px;
+    font-size:22px;
+    cursor:pointer;
+}
+
+.hamburger{
+    display:none;
+    flex-direction:column;
+    gap:5px;
+    cursor:pointer;
+}
+
+.hamburger span{
+    width:28px;
+    height:3px;
+    background:#fff;
+    border-radius:20px;
+    transition:.3s;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    .logo img{
+        height:55px;
+    }
+
+    .hamburger{
+        display:flex;
+    }
+
+    .nav-links{
+        display:none;
+        flex-direction:column;
+        position:absolute;
+        top:100%;
+        left:0;
+        width:100%;
+        background:#000;
+        border-top:1px solid #222;
+        padding:25px;
+        gap:20px;
+        text-align:center;
+    }
+
+    .nav-links.active{
+        display:flex;
+    }
+
+}
+/* ==========================
+   PROTECCIÓN DEL MENÚ
+========================== */
+
+header,
+header *{
+    box-sizing:border-box;
+}
+
+header .nav-links a{
+    color:#fff !important;
+}
+
+header .nav-links a:hover{
+    color:#ff8c00 !important;
+}
+
+.hamburger span{
+    background:#fff !important;
+}
+.nav-icons{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.icon-btn{
+    background:none;
+    border:none;
+    color:#fff;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    padding:0;
+}
+
+.icon-btn svg{
+    width:24px;
+    height:24px;
+    fill:currentColor;
+    transition:.25s;
+}
+
+.icon-btn:hover{
+    color:#00d4ff;
+}
+
+.icon-btn:hover svg{
+    transform:scale(1.1);
+}
+
+#cartCount{
+    position:absolute;
+    top:-8px;
+    right:-10px;
+
+    background:#ff0000;
+    color:#fff;
+
+    min-width:18px;
+    height:18px;
+
+    border-radius:50%;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:11px;
+    font-weight:700;
+}
