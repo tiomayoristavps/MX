@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Tío Mayorista VPS</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+body{
+    background:#000;
+    color:#fff;
+}
+
+
+/* ==========================
+   HERO
+========================== */
+
+.hero{
+    min-height:80vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+
+    padding:40px 20px;
+
+    background:
+    linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),
+    url('images/banner.webp');
+
+    background-size:cover;
+    background-position:center;
+}
+
+.hero-content h1{
+    font-size:4rem;
+    margin-bottom:20px;
+}
+
+.hero-content p{
+    font-size:1.2rem;
+    color:#ccc;
+    margin-bottom:30px;
+}
+
+.btn{
+    display:inline-block;
+    background:#fff;
+    color:#000000;
+    padding:14px 30px;
+    border-radius:8px;
+    text-decoration:none;
+    font-weight:700;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+}
+
+/* ==========================
+   PRODUCTOS
+========================== */
+
+.products{
+    padding:80px 20px;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:50px;
+    font-size:2.5rem;
+}
+
+.products-grid{
+    max-width:1300px;
+    margin:auto;
+
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:#111;
+    border-radius:12px;
+    overflow:hidden;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card img{
+    width:100%;
+    height:280px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:20px;
+}
+
+.card h3{
+    margin-bottom:10px;
+}
+
+.price{
+    color:#00d4ff;
+    font-weight:700;
+    margin-bottom:15px;
+}
+
+.card button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+
+    background:#fff;
+    color:#000;
+    font-weight:700;
+}
+
+/* ==========================
+   CTA
+========================== */
+
+.cta{
+    padding:80px 20px;
+    text-align:center;
+    background:#111;
+}
+
+.cta h2{
+    font-size:2.5rem;
+    margin-bottom:20px;
+}
+
+.cta p{
+    color:#bbb;
+    margin-bottom:30px;
+}
+
+
+
+/* ==========================
+   MOBILE
+========================== */
+
+@media(max-width:768px){
+
+    .hero-content h1{
+        font-size:2.5rem;
+    }
+
+    .logo img{
+        height:55px;
+    }
+
+    .hamburger{
+        display:flex;
+    }
+
+    .nav-links{
+        display:none;
+        flex-direction:column;
+        position:absolute;
+        top:100%;
+        left:0;
+        width:100%;
+        background:#000;
+        border-top:1px solid #222;
+        padding:25px;
+        gap:20px;
+        text-align:center;
+    }
+
+    .nav-links.active{
+        display:flex;
+    }
+
+}
+
+</style>
+<link rel="stylesheet" href="css/menu.css">
+<link rel="stylesheet" href="css/footer.css">
+<link rel="stylesheet" href="css/cart.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+
+<header>
+    <nav class="navbar">
+
+        <div class="logo">
+            <img src="IMAGES/LOGOTÍO.webp" alt="Tío Mayorista">
+        </div>
+
+        <div class="nav-links" id="navLinks">
+            <a href="index.html">INICIO</a>
+            <a href="catalogo.html">VAPES / WAX</a>
+            <a href="contacto.html">CONTACTO</a>
+        </div>
+
+       <div class="nav-icons">
+
+    <!-- Buscar -->
+    <button class="icon-btn" id="searchBtn">
+
+        <svg viewBox="0 0 24 24">
+            <path d="M10 2a8 8 0 105.293 14.293l4.707 4.707 1.414-1.414-4.707-4.707A8 8 0 0010 2z"/>
+        </svg>
+
+    </button>
+
+    <!-- Carrito -->
+    <button class="icon-btn" id="cartBtn">
+
+        <svg viewBox="0 0 24 24">
+            <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm0-2h12v-2H7V6H3V4h4l3.6 7.59-1.35 2.45C8.52 14.37 8.76 15 9.3 15H19v2H7zm10 2c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-.9-2-2-2z"/>
+        </svg>
+
+        <span id="cartCount">0</span>
+
+    </button>
+
+</div>
+
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+    </nav>
+</header>
+
+
+<section class="apps-section">
+  <div class="container">
+    <!-- Texto a la izquierda -->
+    <div class="text-block">
+      <h1>Todas Las Marcas En 1 Solo Lugar</h1>
+      <p>
+       Descubre nuestro gran catálogo , vive la experiencia.<br>  
+        <a href="catalogo.html">Solo en Tu Tío Mayorista VPS.com</a>
+      </p>
+    </div>
+
+    <!-- Lista de apps con IMÁGENES -->
+    <div class="apps-list">
+      <div class="app-icon" style="background:#000;">
+        <img src="IMAGES/BugattiLogo.webp " alt="Uber">
+      </div>
+      <div class="app-icon" style="background:#000000;">
+        <img src="IMAGES/COOKIES1.webp" alt="Nike">
+      </div>
+      <div class="app-icon" style="background:#000000;">
+        <img src="IMAGES/IPLAYLOGO.webp" alt="Pinterest">
+      </div>
+      <div class="app-icon" style="background:#000000;">
+        <img src="IMAGES/BACKPACKBOYZ2.webp" alt="Notion">
+      </div>
+      <div class="app-icon" style="background:#000000;">
+        <img src="IMAGES/WAKA.webp" alt="Wise">
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>/* --- APARTADO DE APPS --- */
+.apps-section {
+  background: #000000;   /* color de fondo */
+  color: #fff;
+  padding: 60px 20px;
+}
+
+.apps-section .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  max-width: 1200px;
+  margin: auto;
+  gap: 40px;
+}
+
+.text-block {
+  max-width: 400px;
+}
+.text-block h1 {
+  font-size: 36px;
+  font-weight: bold;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+.text-block p {
+  font-size: 16px;
+  color: #ccc;
+}
+.text-block a {
+  color: #fff;
+  font-weight: bold;
+  text-decoration: none;
+  border-bottom: 2px solid #fff;
+}
+
+/* Apps en bloque */
+.apps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.app-icon {
+  width: 75px;
+  height: 75px;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+.app-icon img {
+  width: 75px;
+  height: 75px;
+  object-fit: contain;
+}
+.app-icon:hover {
+  transform: scale(1.1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .apps-section .container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .apps-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 30px;
+  }
+}</style>
+
+
+
+<!-- ====== ESTILOS (pega dentro de tu <style> o justo con el bloque) ====== -->
+<style>
+/* Prefijo hs- para evitar colisiones con estilos existentes */
+.hs-logo-carousel {
+  overflow: hidden;
+  background: #000;
+  padding: 20px 0;
+  position: relative;
+}
+
+/* La pista contiene dos copias de la secuencia para permitir el loop */
+.hs-logo-track {
+  display: flex;
+  gap: 60px;
+  align-items: center;
+  width: max-content;
+  animation: hs-scroll 40s linear infinite;
+  /* evita saltos por subpixel */
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+/* Imágenes de logos: mantienen proporción y se redimensionan */
+.hs-logo-track img {
+  height: 80px;
+  width: auto;
+  object-fit: contain;
+  transition: transform 0.25s ease;
+  display: block;
+}
+
+/* pequeño zoom al hover (es opcional) */
+.hs-logo-track img:hover {
+  transform: scale(1.08);
+}
+
+
+/* Animación: mueve la pista la mitad de su ancho (porque hay 2 secuencias idénticas) */
+@keyframes hs-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* Responsive: ajusta tamaños y gaps */
+@media (max-width: 1024px) {
+  .hs-logo-track { gap: 40px; animation-duration: 35s; }
+  .hs-logo-track img { height: 65px; }
+}
+
+@media (max-width: 600px) {
+  .hs-logo-track { gap: 25px; animation-duration: 30s; }
+  .hs-logo-track img { height: 50px; }
+}
+</style>
+
+<!-- PRODUCTOS -->
+
+<!-- ====== SECCIÓN TOP MÁS VENDIDOS ====== -->
+<section class="hs-top-sellers">
+  <h2 class="hs-title">Top Más Vendidos</h2>
+
+  <div class="hs-products-container">
+    <button class="hs-arrow left" id="hsPrevBtn">&#10094;</button>
+
+    <div class="hs-products-track" id="hsProductsTrack">
+      <div class="hs-product">
+        <img src="IMAGES/BACKPACKBOYZ3.webp" alt="Producto 1">
+        <h3>BACKPACK BOYZ WAX</h3>
+        <p>$900 MXN</p>
+                  <!-- Botón Ver Detalles -->
+<button class="hs-add-cart" onclick="window.location.href='backpackboyz.html'">Ver detalles</button>
+      </div>
+
+      <div class="hs-product">
+        <img src="IMAGES/emprendedor.webp" alt="Producto 2">
+        <h3>PAQUETE EMPRENDEDOR</h3>
+        <p>$2,000 MXN</p>
+                  <!-- Botón Ver Detalles -->
+<button class="hs-add-cart" onclick="window.location.href='emprendedor.html'">Ver detalles</button>
+      </div>
+
+      <div class="hs-product">
+        <img src="IMAGES/IPLAY.webp" alt="Producto 3">
+        <h3>Iplay</h3>
+        <p>$150 MXN</p>
+                  <!-- Botón Ver Detalles -->
+<button class="hs-add-cart" onclick="window.location.href='iplay.html'">Ver detalles</button>
+      </div>
+
+      <div class="hs-product">
+        <img src="IMAGES/BUGATTIVP2.webp" alt="Producto 4">
+        <h3>Bugatti Con Pantalla</h3>
+        <p>$160 MXN</p>
+                  <!-- Botón Ver Detalles -->
+<button class="hs-add-cart" onclick="window.location.href='bugatti.html'">Ver detalles</button>
+      </div>
+
+      <div class="hs-product">
+        <img src="IMAGES/WAKA3.webp" alt="Producto 5">
+        <h3>Waka</h3>
+        <p>$150 MXN</p>
+                  <!-- Botón Ver Detalles -->
+<button class="hs-add-cart" onclick="window.location.href='waka.html'">Ver detalles</button>
+      </div>
+    </div>
+
+    <button class="hs-arrow right" id="hsNextBtn">&#10095;</button>
+  </div>
+</section>
+
+<!-- ====== ESTILOS ====== -->
+<style>
+.hs-top-sellers {
+  background: #000;
+  color: #fff;
+  padding: 50px 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hs-title {
+  font-size: 2rem;
+  font-weight: bold;
+  text-shadow: 0 0 5px rgba(255,255,255,0.5);
+  margin-bottom: 25px;
+}
+
+.hs-products-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hs-products-track {
+  display: flex;
+  gap: 20px;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  transition: transform 0.3s ease;
+}
+
+.hs-product {
+  background: #111;
+  border-radius: 10px;
+  padding: 15px;
+  min-width: 200px;
+  flex-shrink: 0;
+  text-align: center;
+  box-shadow: 0 0 10px rgba(255,255,255,0.1);
+}
+
+.hs-product img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.hs-product h3 {
+  margin: 10px 0 5px;
+  font-size: 1.1rem;
+  text-shadow: 0 0 3px rgba(255,255,255,0.4);
+}
+
+.hs-product p {
+  color: #ccc;
+  font-weight: bold;
+}
+
+.hs-add-cart {
+  margin-top: 10px;
+  background: #fff;
+  color: #000;
+  border: none;
+  border-radius: 5px;
+  padding: 8px 15px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.hs-add-cart:hover {
+  background: #ccc;
+}
+
+.hs-arrow {
+  background: rgba(255,255,255,0.1);
+  border: none;
+  color: white;
+  font-size: 2rem;
+  cursor: pointer;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  transition: background 0.3s;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+}
+
+.hs-arrow:hover {
+  background: rgba(255,255,255,0.3);
+}
+
+.hs-arrow.left { left: 0; }
+.hs-arrow.right { right: 0; }
+
+@media (max-width: 768px) {
+  .hs-products-track { gap: 15px; }
+  .hs-product { min-width: 160px; }
+  .hs-arrow { font-size: 1.5rem; width: 35px; height: 35px; }
+}
+</style>
+
+<!-- ====== SCRIPT ====== -->
+<script>
+const hsTrack = document.getElementById('hsProductsTrack');
+const hsPrev = document.getElementById('hsPrevBtn');
+const hsNext = document.getElementById('hsNextBtn');
+
+hsNext.addEventListener('click', () => {
+  hsTrack.scrollBy({ left: 250, behavior: 'smooth' });
+});
+
+hsPrev.addEventListener('click', () => {
+  hsTrack.scrollBy({ left: -250, behavior: 'smooth' });
+});
+</script>
+
+
+<!-- Carrusel -->
+<div class="carousel">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="IMAGES/FONT1.webp" alt="Banner 1">
+      <div class="carousel-caption">
+        <h2>THE BEST OF THE BEST</h2>
+        <p>LO MÁS COMPRADO</p>
+        <a href="catalogo.html" class="btn">COMPRAR</a>
+      </div>
+    </div>
+    <div class="carousel-item">
+      <img src="IMAGES/LEAN.webp" alt="Banner 2">
+      <div class="carousel-caption">
+        <h2>COMPRA VAPES DESDE $100 MXM</h2>
+        <p>IPLAY , BUGATTI , WAKA Y MÁS</p>
+        <a href="catalogo.html" class="btn">VER MÁS</a>
+      </div>
+    </div>
+    <div class="carousel-item">
+      <img src="IMAGES/SILVER.webp" alt="Banner 3">
+      <div class="carousel-caption">
+        <h2>Siguenos en Redes</h2>
+        <p>IG , Tt , FB y MÁS</p>
+        <a href="inta" class="btn">SIGUENOS</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Botones -->
+  <button class="prev">&#10094;</button>
+  <button class="next">&#10095;</button>
+
+  <!-- Indicadores -->
+  <div class="dots"></div>
+</div>
+
+<style>.carousel {
+  position: relative;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.carousel-inner {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+}
+
+.carousel-item {
+  min-width: 100%;
+  position: relative;
+}
+
+.carousel-item img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+}
+.carousel-caption h2,
+.carousel-caption p {
+  color: #fff; /* texto blanco */
+  text-shadow: 2px 2px 6px rgba(0,0,0,0.8);
+}
+
+.carousel-caption {
+  position: absolute;
+  bottom: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  color: #ffffff;
+}
+
+.carousel-caption h2 {
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.carousel-caption p {
+  font-size: 16px;
+  margin: 10px 0;
+}
+
+.btn {
+  display: inline-block;
+  background: #000;
+  color: #fff;
+  padding: 10px 20px;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 5px;
+}
+
+.prev, .next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.5);
+  color: white;
+  border: none;
+  padding: 10px;
+  cursor: pointer;
+  font-size: 24px;
+}
+
+.prev { left: 10px; }
+.next { right: 10px; }
+
+.dots {
+  text-align: center;
+  position: absolute;
+  bottom: 10px;
+  width: 100%;
+}
+
+.dots span {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin: 0 5px;
+  background: #bbb;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.dots .active {
+  background: #333;
+}
+@media (max-width: 768px) {
+  .carousel-item img {
+    height: 250px; /* más bajo en móvil */
+  }
+
+  .carousel-caption h2 {
+    font-size: 18px;
+  }
+
+  .carousel-caption p {
+    font-size: 14px;
+  }
+
+  .btn {
+    padding: 8px 16px;
+    font-size: 14px;
+  }
+}
+</style>
+<script>const items = document.querySelectorAll('.carousel-item');
+const dotsContainer = document.querySelector('.dots');
+let index = 0;
+let interval = setInterval(nextSlide, 5000);
+
+// Crear dots
+items.forEach((_, i) => {
+  const dot = document.createElement('span');
+  dot.addEventListener('click', () => showSlide(i));
+  dotsContainer.appendChild(dot);
+});
+updateDots();
+
+document.querySelector('.prev').addEventListener('click', prevSlide);
+document.querySelector('.next').addEventListener('click', nextSlide);
+
+function showSlide(i) {
+  index = (i + items.length) % items.length;
+  document.querySelector('.carousel-inner').style.transform = `translateX(-${index * 100}%)`;
+  updateDots();
+  resetInterval();
+}
+
+function nextSlide() { showSlide(index + 1); }
+function prevSlide() { showSlide(index - 1); }
+
+function updateDots() {
+  document.querySelectorAll('.dots span').forEach((dot, i) => {
+    dot.classList.toggle('active', i === index);
+  });
+}
+
+function resetInterval() {
+  clearInterval(interval);
+  interval = setInterval(nextSlide, 5000);
+}
+</script>
+
+
+<!-- ====== CARRUSEL DE LOGOS 1 (infinito) ====== -->
+<div class="hs-logo-carousel">
+  <div id="logoTrack1" class="hs-logo-track">
+    <!-- SECUENCIA ORIGINAL -->
+    <img src="IMAGES/IPLAYLOGO.webp" alt="Balenciaga">
+    <img src="IMAGES/BugattiLogo.webp" alt="Play">
+    <img src="IMAGES/BACKPACKBOYZ2.webp" alt="Esse">
+    <img src="IMAGES/COOKIES1.webp" alt="Amiri">
+    <img src="IMAGES/WAKA.webp" alt="Louis Vuitton">
+    <img src="IMAGES/VPSGENERIC.webp" alt="Dior">
+
+    <!-- DUPLICADO (necesario para loop infinito sin JS) -->
+    <img src="IMAGES/IPLAYLOGO.webp" alt="Balenciaga">
+    <img src="IMAGES/BugattiLogo.webp" alt="Play">
+    <img src="IMAGES/BACKPACKBOYZ2.webp" alt="Esse">
+    <img src="IMAGES/COOKIES1.webp" alt="Amiri">
+    <img src="IMAGES/WAKA.webp" alt="Louis Vuitton">
+    <img src="IMAGES/VPSGENERIC.webp" alt="Dior">
+  </div>
+</div>
+
+<!-- ====== ESTILOS (pega dentro de tu <style> o justo con el bloque) ====== -->
+<style>
+/* Prefijo hs- para evitar colisiones con estilos existentes */
+.hs-logo-carousel {
+  overflow: hidden;
+  background: #000;
+  padding: 20px 0;
+  position: relative;
+}
+
+/* La pista contiene dos copias de la secuencia para permitir el loop */
+.hs-logo-track {
+  display: flex;
+  gap: 60px;
+  align-items: center;
+  width: max-content;
+  animation: hs-scroll 40s linear infinite;
+  /* evita saltos por subpixel */
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+/* Imágenes de logos: mantienen proporción y se redimensionan */
+.hs-logo-track img {
+  height: 80px;
+  width: auto;
+  object-fit: contain;
+  transition: transform 0.25s ease;
+  display: block;
+}
+
+/* pequeño zoom al hover (es opcional) */
+.hs-logo-track img:hover {
+  transform: scale(1.08);
+}
+
+
+/* Animación: mueve la pista la mitad de su ancho (porque hay 2 secuencias idénticas) */
+@keyframes hs-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* Responsive: ajusta tamaños y gaps */
+@media (max-width: 1024px) {
+  .hs-logo-track { gap: 40px; animation-duration: 35s; }
+  .hs-logo-track img { height: 65px; }
+}
+
+@media (max-width: 600px) {
+  .hs-logo-track { gap: 25px; animation-duration: 30s; }
+  .hs-logo-track img { height: 50px; }
+}
+</style>
+
+
+
+
+
+
+
+
+
+
+ <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-logo-contact">
+        <h2><img src="IMAGES/LOGOTÍO.webp" alt="Logo 1" class="logo1"></h2>
+        <p><strong>Encuéntranos en</strong></p>
+        <p>📞 55-3741-3973</p>
+        <p>Todo México <br> Sede CDMX</p>
+      </div>
+      <div class="footer-links">
+        <h4>¿Qué estás buscando?</h4>
+        <ul>
+          <li><a href="contacto.html">¿DUDAS?</a></li>
+          <li><a href="contacto.html">CONTACTO</a></li>
+          <li><a href="catalogo.html">VAPES / WAX</a></li>
+
+        </ul>
+      </div>
+      <div class="footer-social">
+        <h4>Síguenos en nuestras redes sociales</h4>
+        <div class="social-icons">
+         <a href="https://www.facebook.com/share/1CHyxtRd7y/?mibextid=wwXIfr"><img src="IMAGES/FB8.webp" alt="Facebook" /></a>
+          <a href="https://www.instagram.com/tiomayoristavps?igsh=MXV0ejdpYjJqeXI0ZA=="><img src="IMAGES/IG3.webp" alt="Instagram" /></a>
+          <a href="https://www.tiktok.com/@tiomayorista09?is_from_webapp=1&sender_device=pc"><img src="IMAGES/TT2.webp" alt="TikTok" /></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Tío Mayorista VPS. Todos los derechos reservados.</p>
+      <p>Software By  F1 </p>
+    </div>
+  </footer>
+
+
+<style>/* Evita color morado y subrayado en enlaces y botones */
+a,
+a:visited,
+a:hover,
+a:active {
+  text-decoration: none;
+  color: inherit; /* mantiene el color del diseño */
+}
+
+/* Si usas botones tipo enlace */
+button, .btn-detalles, .btn-vermas {
+  text-decoration: none;
+  color: #fff;
+  background-color: #111;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* Efecto hover uniforme */
+button:hover, .btn-detalles:hover, .btn-vermas:hover {
+  background-color: #fffffd;
+  color: #111;
+}
+</style>
+
+
+
+
+<!-- ====== PRELOADER ====== -->
+<div id="preloader">
+  <div class="preloader-content">
+    <img src="IMAGES/LOGOTÍO.webp" alt="Logo" class="preloader-logo">
+  </div>
+</div>
+
+<style>
+/* === PRELOADER === */
+#preloader {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+#preloader.fade-out {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.preloader-logo {
+  width: 120px;
+  height: auto;
+  animation: spinZoom 1.8s ease-in-out infinite;
+}
+
+/* Animación: pequeño zoom con giro lento */
+@keyframes spinZoom {
+  0% { transform: scale(1) rotate(0deg); opacity: 1; }
+  50% { transform: scale(1.1) rotate(180deg); opacity: 0.8; }
+  100% { transform: scale(1) rotate(360deg); opacity: 1; }
+}
+</style>
+
+<script>
+// Espera a que toda la página (imágenes incluidas) cargue
+window.addEventListener("load", () => {
+  const preloader = document.getElementById("preloader");
+  preloader.classList.add("fade-out");
+  setTimeout(() => { preloader.style.display = "none"; }, 900);
+});
+</script>
+
+<!-- Carrito Todas Páginas -->
+<div id="cartPanel" class="cart-panel">
+
+    <div class="cart-header">
+        <h3>Carrito</h3>
+        <button id="closeCart">✖</button>
+    </div>
+
+    <div id="cartItems" class="cart-items"></div>
+
+    <div class="cart-footer">
+        <div id="cartTotal" class="cart-total">
+            $0 MXN
+        </div>
+
+        <button id="checkoutBtn" class="checkout-btn">
+            Pedir por WhatsApp
+        </button>
+    </div>
+
+</div>
+<script src="js/menu.js"></script>
+<script src="js/cart.js"></script>
+
+</body>
+</html>

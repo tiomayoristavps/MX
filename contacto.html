@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Contacto — ¿Cómo Comprar?</title>
+  <meta name="description" content="Dónde contactarnos y el paso a paso de Cómo Comprar en nuestra tienda.">
+  <style>
+
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+body{
+    background:#ffffff;
+    color:#000000;
+}
+
+
+/* ==========================
+   HERO
+========================== */
+
+.hero{
+    min-height:80vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+
+    padding:40px 20px;
+
+    background:
+    linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),
+    url('images/banner.webp');
+
+    background-size:cover;
+    background-position:center;
+}
+
+.hero-content h1{
+    font-size:4rem;
+    margin-bottom:20px;
+}
+
+.hero-content p{
+    font-size:1.2rem;
+    color:#ffffff;
+    margin-bottom:30px;
+}
+
+.btn{
+    display:inline-block;
+    background:#fff;
+    color:#000000;
+    padding:14px 30px;
+    border-radius:8px;
+    text-decoration:none;
+    font-weight:700;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+}
+
+/* ==========================
+   PRODUCTOS
+========================== */
+
+.products{
+    padding:80px 20px;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:50px;
+    font-size:2.5rem;
+}
+
+.products-grid{
+    max-width:1300px;
+    margin:auto;
+
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:#111;
+    border-radius:12px;
+    overflow:hidden;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card img{
+    width:100%;
+    height:280px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:20px;
+}
+
+.card h3{
+    margin-bottom:10px;
+}
+
+.price{
+    color:#00d4ff;
+    font-weight:700;
+    margin-bottom:15px;
+}
+
+.card button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+
+    background:#fff;
+    color:#000;
+    font-weight:700;
+}
+
+/* ==========================
+   CTA
+========================== */
+
+.cta{
+    padding:80px 20px;
+    text-align:center;
+    background:#111;
+}
+
+.cta h2{
+    font-size:2.5rem;
+    margin-bottom:20px;
+}
+
+.cta p{
+    color:#bbb;
+    margin-bottom:30px;
+}
+
+
+
+/* ==========================
+   MOBILE
+========================== */
+
+@media(max-width:768px){
+
+    .hero-content h1{
+        font-size:2.5rem;
+    }
+
+    .logo img{
+        height:55px;
+    }
+
+    .hamburger{
+        display:flex;
+    }
+
+    .nav-links{
+        display:none;
+        flex-direction:column;
+        position:absolute;
+        top:100%;
+        left:0;
+        width:100%;
+        background:#000;
+        border-top:1px solid #222;
+        padding:25px;
+        gap:20px;
+        text-align:center;
+    }
+
+    .nav-links.active{
+        display:flex;
+    }
+
+}
+/* ==========================
+   CONTACTO
+========================== */
+
+.container{
+    max-width:1200px;
+    margin:40px auto;
+    padding:20px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:30px;
+}
+
+.card{
+    background:#fff;
+    color:#111;
+    border-radius:16px;
+    padding:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+.card:hover{
+    transform:none;
+}
+
+.card h2{
+    margin-bottom:15px;
+}
+
+.lead{
+    color:#666;
+    margin-top:10px;
+}
+
+.small{
+    color:#666;
+    font-size:.95rem;
+    line-height:1.6;
+}
+
+.steps{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.step{
+    display:flex;
+    gap:15px;
+    align-items:flex-start;
+}
+
+.num{
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    background:#000;
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:700;
+    flex-shrink:0;
+}
+
+.contacts{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+.contact-row{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.icon{
+    width:50px;
+    height:50px;
+    border-radius:12px;
+    background:#f3f4f6;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:22px;
+}
+
+.meta strong{
+    display:block;
+    margin-bottom:4px;
+}
+
+.meta small{
+    color:#666;
+}
+
+.row{
+    display:flex;
+    gap:10px;
+}
+
+input,
+textarea{
+    width:100%;
+    padding:12px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    font-size:15px;
+}
+
+textarea{
+    min-height:120px;
+}
+
+.btn-primary{
+    background:#25D366;
+    color:#fff;
+    border:none;
+    padding:12px 18px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:700;
+}
+
+.btn-ghost{
+    border:1px solid #ddd;
+    background:#fff;
+    color:#111;
+    padding:12px 18px;
+    border-radius:10px;
+    text-decoration:none;
+    cursor:pointer;
+}
+
+.btn-primary:hover{
+    opacity:.9;
+}
+
+.btn-ghost:hover{
+    background:#f5f5f5;
+}
+
+.whats{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    background:#25D366;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:28px;
+    z-index:999;
+    box-shadow:0 10px 25px rgba(37,211,102,.3);
+}
+
+.whats a{
+    color:#fff;
+    text-decoration:none;
+}
+
+/* Responsive */
+
+@media(max-width:900px){
+
+    .grid{
+        grid-template-columns:1fr;
+    }
+
+    .container{
+        padding:15px;
+    }
+
+}
+  </style>
+  <link rel="stylesheet" href="css/menu.css">
+<link rel="stylesheet" href="css/footer.css">
+<link rel="stylesheet" href="css/cart.css">
+
+</head>
+<body>
+<!-- NAVBAR -->
+
+<header>
+    <nav class="navbar">
+
+        <div class="logo">
+            <img src="IMAGES/LOGOTÍO.webp" alt="Tío Mayorista">
+        </div>
+
+        <div class="nav-links" id="navLinks">
+            <a href="index.html">INICIO</a>
+            <a href="catalogo.html">VAPES / WAX</a>
+            <a href="contacto.html">CONTACTO</a>
+        </div>
+
+       <div class="nav-icons">
+
+    <!-- Buscar -->
+    <button class="icon-btn" id="searchBtn">
+
+        <svg viewBox="0 0 24 24">
+            <path d="M10 2a8 8 0 105.293 14.293l4.707 4.707 1.414-1.414-4.707-4.707A8 8 0 0010 2z"/>
+        </svg>
+
+    </button>
+
+    <!-- Carrito -->
+    <button class="icon-btn" id="cartBtn">
+
+        <svg viewBox="0 0 24 24">
+            <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm0-2h12v-2H7V6H3V4h4l3.6 7.59-1.35 2.45C8.52 14.37 8.76 15 9.3 15H19v2H7zm10 2c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-.9-2-2-2z"/>
+        </svg>
+
+        <span id="cartCount">0</span>
+
+    </button>
+
+</div>
+
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+    </nav>
+</header>
+      <div class="brand">
+        
+        <div>
+          <h1>Tío Mayorista VPS — Contacto</h1>
+          <p class="lead">¿Dudas? ¿Soporte? Aquí te mostramos cómo contactarnos y el paso a paso para comprar.</p>
+        </div>
+      </div>
+
+    </header>
+
+    <main class="grid" role="main">
+      <section>
+        <div class="card">
+          <h2 id="comprar">¿Cómo Comprar?</h2>
+          <p class="small">Hicimos un proceso sencillo en 5 pasos — desde elegir producto hasta recibirlo en casa. Si necesitas ayuda en cualquiera de estos pasos, contáctanos usando la columna de la derecha o el botón de WhatsApp.</p>
+
+          <div class="steps" style="margin-top:14px">
+            <div class="step"><div class="num">1</div><div><p><strong>Elige tu producto</strong></p><p class="small">Navega el catálogo y abre la página del producto que te interese. Revisa talla, color y disponibilidad.</p></div></div>
+            <div class="step"><div class="num">2</div><div><p><strong>Añadir al carrito</strong></p><p class="small">Selecciona la cantidad y haz click en "Añadir al carrito". Puedes seguir navegando o ir al carrito para revisar tu pedido.</p></div></div>
+            <div class="step"><div class="num">3</div><div><p><strong>Revisar y pagar</strong></p><p class="small">En el carrito verifica productos, dirección y costos. Ofrecemos pago con tarjeta, transferencia o pago en efectivo en puntos autorizados (si aplica).Compra mínima de $ 2,000 MXN</p></div></div>
+            <div class="step"><div class="num">4</div><div><p><strong>Confirmación</strong></p><p class="small">Te enviaremos un mensaje vía WhatsApp con la confirmación del pedido y el número de guía cuando salga tu envío.</p></div></div>
+            <div class="step"><div class="num">5</div><div><p><strong>Entrega y posventa</strong></p><p class="small">Recibe tu pedido. Si hay devolución o cambio, revisa nuestra política o escríbenos para procesarlo.</p></div></div>
+          </div>
+
+          <hr style="margin:18px 0;border:none;border-top:1px solid #eef2f7">
+
+          <h3>Preguntas frecuentes</h3>
+          <details><summary>¿Cuánto tarda el envío?</summary><p class="small">Los envíos estándar tardan de 3 a 7 días hábiles dependiendo de tu ubicación. Envios exprés disponibles en zonas seleccionadas.</p></details>
+          <details><summary>¿Puedo cancelar mi pedido?</summary><p class="small">Puedes cancelar mientras el pedido está en estado "Procesando". Si ya fue enviado, revisa la política de devoluciones.</p></details>
+          <details><summary>¿Hay compra mínima?</summary><p class="small">Por políicas de la empresa y ahorro en gastos el monto mínimo son $2,000 MXN</p></details>
+        </div>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h2>Medios de pago</h2>
+          <p class="small">Aceptamos tarjetas Visa, MasterCard y depósitos/transferencias. También ofrecemos pago en efectivo mediante puntos autorizados en México.</p>
+          <ul class="small" style="padding-left:18px;margin:8px 0">
+            <li>Tarjeta en línea</li>
+            <li>Transferencia SPEI / OXXO / 7-Eleven (si aplica)</li>
+            <li>Pago contra entrega — sujeto a revisión</li>
+          </ul>
+          <button id="sendOrder" class="btn-primary" style="margin-top:10px">Finalizar pedido por WhatsApp</button>
+        </div>
+      </section>
+
+      <aside class="card card-contact">
+        <h2>Contáctanos</h2>
+        <div class="contacts" style="margin-top:10px">
+          <div class="contact-row"><div class="icon">📞</div><div class="meta"><strong>Llámanos</strong><small>+55-3741-3973 (Lun–Vie, 9:00–18:00)</small></div></div>
+          <div class="contact-row"><div class="icon">💬</div><div class="meta"><strong>WhatsApp</strong><small><a href="https://wa.me/5215537413973?text=Hola%20Tío%20Mayorista%2C%20tengo%20una%20consulta" target="_blank" rel="noopener">Inicia chat</a></small></div></div>
+          <div class="contact-row"><div class="icon">📧</div><div class="meta"><strong>Email</strong><small><a href="mailto:ventas@TíoMayoristaVPS.com">ventas@TíoMayoristaVPS.com</a></small></div></div>
+          <div class="contact-row"><div class="icon">🏬</div><div class="meta"><strong>Tienda física</strong><small>Hamburgo 305, Ciudad de México — Horario: 10:00–19:00</small></div></div>
+        </div>
+        <hr style="margin:14px 0;border:none;border-top:1px solid #eef2f7">
+        <h3>Escríbenos</h3>
+        <form id="contactForm">
+          <div class="row" style="margin-bottom:10px"><input type="text" id="name" name="name" placeholder="Tu nombre" required></div>
+          <div class="row" style="margin-bottom:10px"><input type="email" id="email" name="email" placeholder="Correo electrónico" required></div>
+          <div style="margin-bottom:10px"><textarea id="message" name="message" placeholder="¿En qué te ayudamos?" required></textarea></div>
+          <div style="display:flex;gap:8px;justify-content:flex-end"><button type="reset" class="btn-ghost">Limpiar</button><button type="submit" class="btn-primary">Enviar mensaje</button></div>
+          <p id="formMsg" class="small" style="margin-top:10px;display:none"></p>
+        </form>
+        <small class="small" style="display:block;margin-top:12px">También puedes enviarnos capturas o enlaces con tu pedido para acelerar la respuesta.</small>
+      </aside>
+    </main>
+
+    
+ <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-logo-contact">
+        <h2><img src="IMAGES/LOGOTÍO.webp" alt="Logo 1" class="logo1"></h2>
+        <p><strong>Encuéntranos en</strong></p>
+        <p>📞 55-3741-3973</p>
+        <p>Todo México <br> Sede CDMX</p>
+      </div>
+      <div class="footer-links">
+        <h4>¿Qué estás buscando?</h4>
+        <ul>
+          <li><a href="contacto.html">¿DUDAS?</a></li>
+          <li><a href="contacto.html">CONTACTO</a></li>
+          <li><a href="catalogo.html">VAPES / WAX</a></li>
+
+        </ul>
+      </div>
+      <div class="footer-social">
+        <h4>Síguenos en nuestras redes sociales</h4>
+        <div class="social-icons">
+         <a href="https://www.facebook.com/share/1CHyxtRd7y/?mibextid=wwXIfr"><img src="IMAGES/FB8.webp" alt="Facebook" /></a>
+          <a href="https://www.instagram.com/tiomayoristavps?igsh=MXV0ejdpYjJqeXI0ZA=="><img src="IMAGES/IG3.webp" alt="Instagram" /></a>
+          <a href="https://www.tiktok.com/@tiomayorista09?is_from_webapp=1&sender_device=pc"><img src="IMAGES/TT2.webp" alt="TikTok" /></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Tío Mayorista VPS. Todos los derechos reservados.</p>
+      <p>Software By  F1 </p>
+    </div>
+  </footer>
+
+
+<style>/* Evita color morado y subrayado en enlaces y botones */
+a,
+a:visited,
+a:hover,
+a:active {
+  text-decoration: none;
+  color: inherit; /* mantiene el color del diseño */
+}
+
+/* Si usas botones tipo enlace */
+button, .btn-detalles, .btn-vermas {
+  text-decoration: none;
+  color: #fff;
+  background-color: #111;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* Efecto hover uniforme */
+button:hover, .btn-detalles:hover, .btn-vermas:hover {
+  background-color: #fffffd;
+  color: #111;
+}
+</style>
+
+  <div class="whats" aria-hidden="false"><a href="https://wa.me/5215537413973?text=Hola%20Tío%20Mayorista%2C%20tengo%20una%20consulta" target="_blank" rel="noopener">💬</a></div>
+
+  <script>
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const msgEl = document.getElementById('formMsg');
+      if(!name || !email || !message){
+        msgEl.style.display='block';
+        msgEl.textContent='Por favor completa todos los campos.';
+        return;
+      }
+      msgEl.style.display='block';
+      msgEl.textContent='Enviando mensaje...';
+      setTimeout(()=>{
+        msgEl.textContent='Gracias, tu mensaje fue enviado. Te responderemos pronto por correo o WhatsApp.';
+        document.getElementById('contactForm').reset();
+      },800);
+    });
+
+    // --- Integración de pedido por WhatsApp ---
+    document.getElementById('sendOrder').addEventListener('click', () => {
+      const cart = JSON.parse(localStorage.getItem('cart')) || [];
+      if (cart.length === 0) {
+        alert('Tu carrito está vacío.');
+        return;
+      }
+      const order = cart.map(p => `${p.name} x${p.qty}`).join('%0A');
+      const total = cart.reduce((s, p) => s + p.price * p.qty, 0);
+      const msg = `Hola Hype Shop,%0Aquiero hacer este pedido:%0A${order}%0A--------------------%0ATotal: $${total}%0A`;
+      const phone = '5215537413973';
+      window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
+    });
+  </script>
+  <style>
+  .btn-detalles {
+    display: inline-block;
+    padding: 8px 16px;
+    background-color: #111;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+  }
+
+  .btn-detalles:hover {
+    background-color: #ffffff;
+    color: #111;
+  }
+
+
+</style>
+
+
+
+<script src="JS/menu.js"></script>
+<!-- === SISTEMA DE CARRITO UNIVERSAL === -->
+<script src="JS/carrito.js"></script>
+
+
+
+<!-- Carrito Todas Páginas -->
+<div id="cartPanel" class="cart-panel">
+
+    <div class="cart-header">
+        <h3>Carrito</h3>
+        <button id="closeCart">✖</button>
+    </div>
+
+    <div id="cartItems" class="cart-items"></div>
+
+    <div class="cart-footer">
+        <div id="cartTotal" class="cart-total">
+            $0 MXN
+        </div>
+
+        <button id="checkoutBtn" class="checkout-btn">
+            Pedir por WhatsApp
+        </button>
+    </div>
+
+</div>
+
+<script src="js/menu.js"></script>
+<script src="js/cart.js"></script>
+</body>
+</html>

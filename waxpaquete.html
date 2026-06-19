@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Tío Mayorista VPS</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+body{
+    background:#ffffff;
+    color:#000000;
+}
+
+
+/* ===== BASE ===== */
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  color: #111;
+  background: #fff;
+}
+
+/* ===== CONTENEDOR ===== */
+.product-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  padding: 100px 80px;
+}
+
+/* ===== IMAGEN ===== */
+.product-image img {
+  width: 100%;
+  height: 600px;
+  object-fit: cover;
+}
+
+/* MINIATURAS */
+.thumbs {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.thumbs img {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: 0.3s;
+}
+
+.thumbs img:hover {
+  opacity: 1;
+}
+
+/* ===== INFO ===== */
+.product-info {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* TITULO */
+.product-info h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  letter-spacing: 2px;
+  margin: 0;
+}
+
+/* SUBTEXTO */
+.subtitle {
+  font-size: 14px;
+  color: #777;
+}
+
+/* PRECIO */
+.price {
+  font-size: 20px;
+  font-weight: 500;
+  margin-top: 10px;
+}
+
+/* DESCRIPCIÓN */
+.description {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #444;
+}
+
+/* DETALLES */
+.details {
+  margin-top: 20px;
+}
+
+.details p {
+  margin: 5px 0;
+  font-size: 13px;
+}
+
+/* BOTÓN */
+.btn-buy {
+  margin-top: 30px;
+  padding: 12px 20px;
+  background: #000;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  letter-spacing: 2px;
+  transition: 0.3s;
+}
+
+.btn-buy:hover {
+  background: #333;
+}
+
+/* ===== SECCIÓN HISTORIA ===== */
+.story {
+  padding: 80px;
+  background: #f8f8f8;
+}
+
+.story h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+.story p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #444;
+  max-width: 800px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .product-container {
+    grid-template-columns: 1fr;
+    padding: 60px 30px;
+  }
+
+  .product-image img {
+    height: 400px;
+  }
+}
+.product-image {
+  position: relative;
+}
+
+/* FLECHAS */
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.4);
+  color: #fff;
+  border: none;
+  font-size: 24px;
+  padding: 10px 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.arrow:hover {
+  background: rgba(0,0,0,0.7);
+}
+
+.arrow.left {
+  left: 10px;
+}
+
+.arrow.right {
+  right: 10px;
+}
+
+/* CONTADOR */
+.image-counter {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  font-size: 12px;
+  padding: 5px 10px;
+  border-radius: 20px;
+}
+
+/* ==========================
+   MOBILE
+========================== */
+
+@media(max-width:768px){
+
+    .hero-content h1{
+        font-size:2.5rem;
+    }
+
+    .logo img{
+        height:55px;
+    }
+
+    .hamburger{
+        display:flex;
+    }
+
+    .nav-links{
+        display:none;
+        flex-direction:column;
+        position:absolute;
+        top:100%;
+        left:0;
+        width:100%;
+        background:#000;
+        border-top:1px solid #222;
+        padding:25px;
+        gap:20px;
+        text-align:center;
+    }
+
+    .nav-links.active{
+        display:flex;
+    }
+
+}
+
+</style>
+<link rel="stylesheet" href="css/menu.css">
+<link rel="stylesheet" href="css/footer.css">
+<link rel="stylesheet" href="css/cart.css">
+
+</head>
+<body>
+
+<!-- NAVBAR -->
+
+<header>
+    <nav class="navbar">
+
+        <div class="logo">
+            <img src="IMAGES/LOGOTÍO.webp" alt="Tío Mayorista">
+        </div>
+
+        <div class="nav-links" id="navLinks">
+            <a href="index.html">INICIO</a>
+            <a href="catalogo.html">VAPES / WAX</a>
+            <a href="contacto.html">CONTACTO</a>
+        </div>
+
+               <div class="nav-icons">
+
+    <!-- Buscar -->
+    <button class="icon-btn" id="searchBtn">
+
+        <svg viewBox="0 0 24 24">
+            <path d="M10 2a8 8 0 105.293 14.293l4.707 4.707 1.414-1.414-4.707-4.707A8 8 0 0010 2z"/>
+        </svg>
+
+    </button>
+
+    <!-- Carrito -->
+    <button class="icon-btn" id="cartBtn">
+
+        <svg viewBox="0 0 24 24">
+            <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm0-2h12v-2H7V6H3V4h4l3.6 7.59-1.35 2.45C8.52 14.37 8.76 15 9.3 15H19v2H7zm10 2c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-.9-2-2-2z"/>
+        </svg>
+
+        <span id="cartCount">0</span>
+
+    </button>
+
+</div>
+
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+    </nav>
+</header>
+
+
+
+
+
+<!-- ===== PRODUCTO ===== -->
+<section class="product-container">
+
+  <!-- IMAGEN -->
+
+<div class="product-image">
+
+  <!-- CONTADOR -->
+  <div class="image-counter" id="counter">1 / 4</div>
+
+  <!-- IMAGEN PRINCIPAL -->
+  <img id="mainImage" src="IMAGES/emprendedor.webp">
+
+  <!-- FLECHAS -->
+  <button class="arrow left" onclick="prevImage()">&#10094;</button>
+  <button class="arrow right" onclick="nextImage()">&#10095;</button>
+<script>
+
+const images = [
+  "IMAGES/emprendedor.webp",
+  "IMAGES/emprendedor.webp",
+  "IMAGES/emprendedor.webp",
+  "IMAGES/emprendedor.webp"
+];
+
+let current = 0;
+
+function updateImage(){
+  document.getElementById("mainImage").src = images[current];
+  document.getElementById("counter").innerText = `${current + 1} / ${images.length}`;
+}
+
+function nextImage(){
+  current = (current + 1) % images.length;
+  updateImage();
+}
+
+function prevImage(){
+  current = (current - 1 + images.length) % images.length;
+  updateImage();
+}
+
+</script>
+</div>
+
+  <!-- INFO -->
+  <div class="product-info">
+
+    <h1>WAX - WAX</h1>
+    <div class="subtitle">Sabores • Varios</div>
+
+    <div class="price">$3,600 MXN</div>
+
+    <div class="description">
+El Paquete emprendedor comprende de más de 10 Plumas variadas , Distitos sabores , Distintas Marcas , Distintos Públicos ...
+    </div>
+
+    <!-- DETALLES -->
+    <div class="details">
+      <p><strong>?????</strong> </p>
+    </div>
+
+    <!-- SABOR -->
+<div class="product-option">
+
+    <label><strong>Sabor:</strong></label>
+
+    <select id="productFlavor">
+
+        <option value="PAQUETE WAX">PAQUETE WAX</option>
+
+    </select>
+
+</div>
+
+<!-- CANTIDAD -->
+<div class="product-option">
+
+    <label><strong>Cantidad:</strong></label>
+
+    <select id="productQty">
+
+        <option value="1">1 paquete</option>
+        <option value="2">2 paquetes</option>
+        <option value="3">3 paquetes</option>
+        <option value="4">4 paquetes</option>
+        <option value="5">5 paquetes</option>
+
+    </select>
+
+</div>
+
+<button onclick="addProductToCart()">
+    Añadir al carrito
+</button>
+
+  </div>
+
+</section>
+
+<!-- ===== HISTORIA ===== -->
+<section class="story">
+
+  <h2>WARNING</h2>
+
+  <p>
+Este producto contiene cannabis, una sustancia
+controlada de la Lista I. Manténgase fuera del
+alcance de niños y animales. Los productos de
+cannabis solo pueden ser poseídos o consumidos
+por personas de 21 años o más, a menos que la
+persona sea un paciente calificado.
+
+Los efectos intoxicantes de los productos de
+cannabis pueden tardar hasta dos horas en
+manifestarse. El uso de cannabis durante el
+embarazo o la lactancia puede ser perjudicial.
+
+El consumo de productos de cannabis afecta la
+capacidad para conducir y operar maquinaria.
+Utilice extrema precaución.
+
+⚠ Advertencia: Cáncer y daño reproductivo.
+
+www.P65Warnings.ca.gov
+  </p>
+
+</section>
+
+
+
+
+
+ <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-logo-contact">
+        <h2><img src="IMAGES/LOGOTÍO.webp" alt="Logo 1" class="logo1"></h2>
+        <p><strong>Encuéntranos en</strong></p>
+        <p>📞 55-3741-3973</p>
+        <p>Todo México <br> Sede CDMX</p>
+      </div>
+      <div class="footer-links">
+        <h4>¿Qué estás buscando?</h4>
+        <ul>
+          <li><a href="contacto.html">¿DUDAS?</a></li>
+          <li><a href="contacto.html">CONTACTO</a></li>
+          <li><a href="catalogo.html">VAPES / WAX</a></li>
+
+        </ul>
+      </div>
+      <div class="footer-social">
+        <h4>Síguenos en nuestras redes sociales</h4>
+        <div class="social-icons">
+         <a href="https://www.facebook.com/share/1CHyxtRd7y/?mibextid=wwXIfr"><img src="IMAGES/FB8.webp" alt="Facebook" /></a>
+          <a href="https://www.instagram.com/tiomayoristavps?igsh=MXV0ejdpYjJqeXI0ZA=="><img src="IMAGES/IG3.webp" alt="Instagram" /></a>
+          <a href="https://www.tiktok.com/@tiomayorista09?is_from_webapp=1&sender_device=pc"><img src="IMAGES/TT2.webp" alt="TikTok" /></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Tío Mayorista VPS. Todos los derechos reservados.</p>
+      <p>Software By  F1 </p>
+    </div>
+  </footer>
+
+
+<style>/* Evita color morado y subrayado en enlaces y botones */
+a,
+a:visited,
+a:hover,
+a:active {
+  text-decoration: none;
+  color: inherit; /* mantiene el color del diseño */
+}
+
+/* Si usas botones tipo enlace */
+button, .btn-detalles, .btn-vermas {
+  text-decoration: none;
+  color: #fff;
+  background-color: #111;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* Efecto hover uniforme */
+button:hover, .btn-detalles:hover, .btn-vermas:hover {
+  background-color: #fffffd;
+  color: #111;
+}
+</style>
+
+
+
+
+<!-- ====== PRELOADER ====== -->
+<div id="preloader">
+  <div class="preloader-content">
+    <img src="IMAGES/LOGOTÍO.webp" alt="Logo" class="preloader-logo">
+  </div>
+</div>
+
+<style>
+/* === PRELOADER === */
+#preloader {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+#preloader.fade-out {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.preloader-logo {
+  width: 120px;
+  height: auto;
+  animation: spinZoom 1.8s ease-in-out infinite;
+}
+
+/* Animación: pequeño zoom con giro lento */
+@keyframes spinZoom {
+  0% { transform: scale(1) rotate(0deg); opacity: 1; }
+  50% { transform: scale(1.1) rotate(180deg); opacity: 0.8; }
+  100% { transform: scale(1) rotate(360deg); opacity: 1; }
+}
+</style>
+
+<script>
+// Espera a que toda la página (imágenes incluidas) cargue
+window.addEventListener("load", () => {
+  const preloader = document.getElementById("preloader");
+  preloader.classList.add("fade-out");
+  setTimeout(() => { preloader.style.display = "none"; }, 900);
+});
+</script>
+
+
+
+<!-- Carrito Todas Páginas -->
+<div id="cartPanel" class="cart-panel">
+
+    <div class="cart-header">
+        <h3>Carrito</h3>
+        <button id="closeCart">✖</button>
+    </div>
+
+    <div id="cartItems" class="cart-items"></div>
+
+    <div class="cart-footer">
+        <div id="cartTotal" class="cart-total">
+            $0 MXN
+        </div>
+
+        <button id="checkoutBtn" class="checkout-btn">
+            Pedir por WhatsApp
+        </button>
+    </div>
+
+</div>
+<script>
+
+function addProductToCart(){
+
+    const flavor =
+        document.getElementById("productFlavor").value;
+
+    const quantity =
+        parseInt(document.getElementById("productQty").value);
+
+    addToCart(
+        "Paquete Wax - Paquete Wax",
+        3600,
+        "IMAGES/emprendedor.webp",
+        flavor,
+        quantity
+    );
+}
+
+</script>
+
+
+<script src="js/menu.js"></script>
+<script src="js/cart.js"></script>
+</body>
+</html>
